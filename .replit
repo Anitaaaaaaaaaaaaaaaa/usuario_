@@ -67,9 +67,9 @@ args = "JavaFX App"
 name = "JavaFX App"
 author = "agent"
 
-[[workflows.workflow.tasks]]
-task = "shell.exec"
-args = "java --module-path javafx-sdk-18.0.2/lib --add-modules javafx.controls,javafx.fxml Main"
-
 [workflows.workflow.metadata]
 outputType = "console"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "javac -cp \".:javafx-sdk-18.0.2/lib/*\" model/*.java controller/*.java view/*.java Main.java && java -cp \".:javafx-sdk-18.0.2/lib/*\" --module-path javafx-sdk-18.0.2/lib --add-modules javafx.controls,javafx.fxml Main"
