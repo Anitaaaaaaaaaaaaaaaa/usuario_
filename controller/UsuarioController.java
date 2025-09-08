@@ -1,71 +1,21 @@
-package Model;
+package controller;
 
-import java.sql.Date;
+import model.Usuario;
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
 
-public class Usuario {
-    private int idUsuario;
-    private String nome;
-    private Date dataNascimento;
-    private String email;
-    private String cpf;
 
-    
-    public Usuario(int idUsuario, String nome, Date dataNascimento, String email, String cpf) {
-        this.idUsuario = idUsuario;
-        this.nome = nome;
-        this.dataNascimento = dataNascimento;
-        this.email = email;
-        this.cpf = cpf;
-    }
+public class UsuarioController {
 
-   
-    public int getIdUsuario() {
-        return idUsuario;
-    }
+    public List<Usuario> listarUsuarios() {
+        List<Usuario> usuarios = new ArrayList<>();
+        
+        // Mock data for demonstration
+        usuarios.add(new Usuario(1, "João Silva", java.sql.Date.valueOf("1990-01-15"), "joao@email.com", "123.456.789-00"));
+        usuarios.add(new Usuario(2, "Maria Santos", java.sql.Date.valueOf("1985-05-20"), "maria@email.com", "987.654.321-00"));
+        usuarios.add(new Usuario(3, "Pedro Oliveira", java.sql.Date.valueOf("1992-12-10"), "pedro@email.com", "456.789.123-00"));
 
-    public void setIdUsuario(int idUsuario) {
-        this.idUsuario = idUsuario;
-    }
-
-    public String getNome() {
-        return nome;
-    }
-
-    public void setNome(String nome) {
-        this.nome = nome;
-    }
-
-    public Date getDataNascimento() {
-        return dataNascimento;
-    }
-
-    public void setDataNascimento(Date dataNascimento) {
-        this.dataNascimento = dataNascimento;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
-    public String getCpf() {
-        return cpf;
-    }
-
-    public void setCpf(String cpf) {
-        this.cpf = cpf;
-    }
-
-    
-    @Override
-    public String toString() {
-        return "ID: " + idUsuario +
-               ", Nome: " + nome +
-               ", Data de Nascimento: " + dataNascimento +
-               ", Email: " + email +
-               ", CPF: " + cpf;
+        return usuarios;
     }
 }
